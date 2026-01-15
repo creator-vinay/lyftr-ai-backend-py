@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////data/app.db
+      - WEBHOOK_SECRET=mysecretkey123
+      - LOG_LEVEL=INFO
+    restart: always
